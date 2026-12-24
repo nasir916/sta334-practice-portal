@@ -1,0 +1,5571 @@
+{
+ "6|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1.0,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'water_usage.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read.csv() with the correct arguments"
+   },
+   {
+    "m": 1.0,
+    "k": "assign",
+    "v": "water_data",
+    "fn": [
+     "read.csv"
+    ],
+    "say": "result stored in water_data"
+   }
+  ]
+ },
+ "6|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "anyof",
+    "m": 2,
+    "n": 2,
+    "opts": [
+     "head|tail",
+     "\\bstr\\b|glimpse",
+     "summary",
+     "\\bdim\\b|nrow|ncol",
+     "view"
+    ],
+    "say": "two checking functions"
+   }
+  ],
+  "written": true
+ },
+ "6|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "quot|inverted comma|string|\\\" ?\\\"",
+    "say": "the file name needs quotation marks"
+   },
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_dta",
+      "args": {
+       "file": "'meter_type.dta'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_stata",
+      "args": {
+       "file": "'meter_type.dta'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_dta() with the correct arguments"
+   }
+  ],
+  "written": true
+ },
+ "6|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "2",
+       "path": "'meter_list.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "2",
+       "path": "'meter_list.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "6|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_sav",
+      "args": {
+       "file": "'household.sav'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_spss",
+      "args": {
+       "file": "'household.sav'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_sav() with the correct arguments"
+   }
+  ]
+ },
+ "6|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "file": "'district.txt'"
+      }
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'district.txt'"
+      }
+     },
+     {
+      "fn": "read.delim",
+      "args": {
+       "file": "'district.txt'"
+      }
+     }
+    ],
+    "say": "import function with the file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "header": "TRUE",
+       "sep": "'\\t'",
+       "file": "'district.txt'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'district.txt'",
+       "header": "TRUE",
+       "sep": "'\\t'"
+      },
+      "opt": [
+       "header"
+      ]
+     },
+     {
+      "fn": "read.delim",
+      "args": {
+       "file": "'district.txt'",
+       "header": "TRUE",
+       "sep": "'\\t'"
+      },
+      "opt": [
+       "header",
+       "sep"
+      ]
+     }
+    ],
+    "say": "header and sep arguments"
+   }
+  ]
+ },
+ "6|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "rental_data",
+    "args": {
+     "x": "Car_Type"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "fill": "'steelblue'"
+    },
+    "opt": [],
+    "say": "geom_bar() with fill = \"steelblue\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "6|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "rental_data",
+    "say": "ggplot() with rental_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Distance_km",
+     "y": "Total_Charge"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {},
+    "opt": [],
+    "say": "geom_point()"
+   }
+  ]
+ },
+ "6|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_smooth",
+    "also": [
+     "stat_smooth"
+    ],
+    "args": {
+     "method": "'lm'"
+    },
+    "say": "geom_smooth(method = \"lm\")"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "positiv|(increas|higher|more|ris|longer|further).{0,60}(charge|cost|pay|expens)",
+    "say": "meaning of an upward slope"
+   }
+  ],
+  "written": true
+ },
+ "6|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "rental_data",
+    "say": "ggplot() with rental_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Rental_Days"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "2"
+    },
+    "opt": [],
+    "say": "geom_histogram() with binwidth = 2"
+   }
+  ]
+ },
+ "6|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "fill": "'lightgreen'"
+    },
+    "strict": true,
+    "say": "fill colour"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "color": "'black'"
+    },
+    "strict": true,
+    "say": "border colour"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "6|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "right|positive",
+    "say": "shape"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<!\\d)2\\s*(-|to|and|until)\\s*(rm)?4(?!\\d)",
+    "say": "class with the highest frequency"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "mean.{0,40}(greater|higher|larger|bigger|more|exceed|>).{0,30}median|median.{0,40}(less|lower|smaller|<).{0,30}mean",
+    "say": "mean compared with median"
+   }
+  ],
+  "written": true
+ },
+ "6|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "6|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "zoo_data",
+    "c": "Feed_Cost",
+    "say": "mean(), zoo_data$Feed_Cost and na.rm = TRUE"
+   }
+  ]
+ },
+ "6|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bd3\\b",
+    "say": "the row that remains"
+   },
+   {
+    "k": "anyof",
+    "m": 2,
+    "n": 2,
+    "opts": [
+     "los[ets]|fewer|reduc|discard|wast",
+     "reliab|represent|bias|inaccura|mislead|not accurate|(one|1) row|too small|cannot"
+    ],
+    "say": "two consequences"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "na\\.rm|keep all|replac|imput|re-?collect",
+    "say": "a more suitable approach"
+   }
+  ],
+  "written": true
+ },
+ "6|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "swim_data",
+    "args": [
+     "Trainee",
+     "Sessions"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "swim_data",
+    "args": [
+     "Sessions>20"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "6|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "fastest_rank",
+    "d": "swim_data",
+    "say": "fastest_rank <- swim_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "swim_data",
+    "args": [
+     "Best_Time"
+    ],
+    "alts": [],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "6|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "recycle_renamed",
+    "d": "recycle_data",
+    "say": "recycle_renamed <- recycle_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Total_Bins",
+    "old": "Bins",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "6|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "recycle_data",
+    "fn": "mutate",
+    "say": "pipe from recycle_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Total_kg",
+    "ex": "Paper_kg+Plastic_kg",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "6|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "area_summary",
+    "d": "recycle_data",
+    "say": "area_summary <- recycle_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "recycle_data",
+    "args": [
+     "Area"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Total",
+    "fn": "mean",
+    "c": "Total_kg",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "7|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "file": "'pet_visits.txt'"
+      }
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'pet_visits.txt'"
+      }
+     },
+     {
+      "fn": "read.csv2",
+      "args": {
+       "file": "'pet_visits.txt'"
+      }
+     }
+    ],
+    "say": "import function with the file name"
+   },
+   {
+    "m": 0.5,
+    "k": "assign",
+    "v": "pet_data",
+    "fn": [
+     "read.table",
+     "read.csv",
+     "read.csv2"
+    ],
+    "say": "result stored in pet_data"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "header": "TRUE",
+       "sep": "';'",
+       "file": "'pet_visits.txt'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'pet_visits.txt'",
+       "header": "TRUE",
+       "sep": "';'"
+      },
+      "opt": [
+       "header"
+      ]
+     },
+     {
+      "fn": "read.csv2",
+      "args": {
+       "file": "'pet_visits.txt'",
+       "header": "TRUE",
+       "sep": "';'"
+      },
+      "opt": [
+       "header",
+       "sep"
+      ]
+     }
+    ],
+    "say": "header and sep arguments"
+   }
+  ]
+ },
+ "7|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bv1\\b|(first row|variable names?|header|column names?).{0,60}(data|observation|value|record)",
+    "say": "first row treated as data"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "character|text|string|calculat|numeric|data type|analys",
+    "say": "effect on the columns"
+   }
+  ],
+  "written": true
+ },
+ "7|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "anyof",
+    "m": 2,
+    "n": 2,
+    "opts": [
+     "accura|integrity|complete|correct",
+     "\\btypes?\\b|numeric|factor",
+     "error|problem",
+     "reliab|conclusion|result|decision|mislead|valid"
+    ],
+    "say": "two reasons"
+   }
+  ],
+  "written": true
+ },
+ "7|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "'Stock'",
+       "path": "'medicine.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "'Stock'",
+       "path": "'medicine.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "7|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readr",
+    "say": "library(readr)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_csv",
+      "args": {
+       "file": "'https://data.gov.my/livestock.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_csv() with the correct arguments"
+   }
+  ]
+ },
+ "7|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "x": "pet_clean",
+       "file": "'pet_final.csv'"
+      }
+     }
+    ],
+    "say": "write.csv() with the data frame and file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "row.names": "FALSE"
+      }
+     }
+    ],
+    "say": "row.names = FALSE"
+   }
+  ]
+ },
+ "7|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "cinema_data",
+    "args": {
+     "x": "Customer_Age"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "5",
+     "fill": "'orange'"
+    },
+    "opt": [],
+    "say": "geom_histogram() with binwidth = 5, fill = \"orange\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "7|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "cinema_data",
+    "say": "ggplot() with cinema_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Genre",
+     "fill": "Show_Time"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "position": "'dodge'"
+    },
+    "opt": [],
+    "say": "geom_bar() with position = \"dodge\""
+   }
+  ]
+ },
+ "7|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "stack|geom_bar\\(\\s*\\)",
+    "say": "the change in the code"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "compar|baseline|hard|difficult",
+    "say": "one limitation"
+   }
+  ],
+  "written": true
+ },
+ "7|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "cinema_data",
+    "say": "ggplot() with cinema_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Show_Time",
+     "y": "Snack_Spend"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_boxplot",
+    "args": {},
+    "opt": [],
+    "say": "geom_boxplot()"
+   }
+  ]
+ },
+ "7|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "fillmap",
+    "v": "Show_Time",
+    "say": "fill = Show_Time inside aes()"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xlab",
+    "say": "X axis label"
+   },
+   {
+    "m": 1,
+    "k": "ylab",
+    "say": "Y axis label"
+   }
+  ]
+ },
+ "7|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "median",
+    "m": 1,
+    "items": [
+     [
+      "\\bday\\b",
+      13,
+      17
+     ],
+     [
+      "\\bnight\\b",
+      23,
+      27
+     ]
+    ],
+    "say": "median values"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<!than )(?<!than the )(night)[^.;]{0,60}(larg|wide|spread|big|long)|(larg|wide|spread|big|long)[^.;]{0,50}(?<!than )(?<!than the )(night)",
+    "say": "larger spread"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "right|positive",
+    "say": "shape for Night"
+   }
+  ],
+  "written": true
+ },
+ "7|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "7|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "weather_data",
+    "c": "Rainfall",
+    "say": "mean(), weather_data$Rainfall and na.rm = TRUE"
+   }
+  ]
+ },
+ "7|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "12\\.9",
+    "say": "the new average"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "lower|less|smaller|decreas|drop|reduc|underest|fall|below",
+    "say": "comparison with ii"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "not (an )?(appropriate|suitable|recorded|good)|inappropriate|unsuitable|no rain|unknown",
+    "say": "whether 0 is appropriate"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "na\\.rm|exclud|actual|obtain|bias|wrong|mislead|inaccura|not accurate",
+    "say": "the effect or a better way"
+   }
+  ],
+  "written": true
+ },
+ "7|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "driver_data",
+    "args": [
+     "Driver",
+     "Rating"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "driver_data",
+    "args": [
+     "Rating>=4.7"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "7|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "trip_rank",
+    "d": "driver_data",
+    "say": "trip_rank <- driver_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "driver_data",
+    "args": [
+     "desc(Trips)"
+    ],
+    "alts": [
+     [
+      "-Trips"
+     ]
+    ],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "7|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "pond_renamed",
+    "d": "pond_data",
+    "say": "pond_renamed <- pond_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Feed_Used",
+    "old": "Feed_kg",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "7|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "pond_data",
+    "fn": "mutate",
+    "say": "pipe from pond_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Harvest_Rate",
+    "ex": "Harvest_kg/Feed_kg",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "7|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "species_summary",
+    "d": "pond_data",
+    "say": "species_summary <- pond_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "pond_data",
+    "args": [
+     "Species"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Rate",
+    "fn": "mean",
+    "c": "Harvest_Rate",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "8|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "readr",
+    "say": "library(readr)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_csv",
+      "args": {
+       "file": "'museum_log.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_csv() with the correct arguments"
+   },
+   {
+    "m": 0.5,
+    "k": "assign",
+    "v": "museum_data",
+    "fn": [
+     "read_csv"
+    ],
+    "say": "result stored in museum_data"
+   }
+  ]
+ },
+ "8|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "not (been )?(load|install)|hasn't|haven't|didn't|did not|forgot|without load",
+    "say": "the cause"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "library\\(\\s*[\\\"']?readr|install\\.packages|library\\(",
+    "say": "how to fix it"
+   }
+  ],
+  "written": true
+ },
+ "8|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "anyof",
+    "m": 2,
+    "n": 2,
+    "opts": [
+     "\\bname|extension|spell|typo",
+     "director|folder",
+     "\\bpath|location",
+     "moved|renam|delet|exist"
+    ],
+    "say": "two reasons"
+   }
+  ],
+  "written": true
+ },
+ "8|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "3",
+       "path": "'exhibits.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "3",
+       "path": "'exhibits.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "8|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_dta",
+      "args": {
+       "file": "'tour_groups.dta'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_stata",
+      "args": {
+       "file": "'tour_groups.dta'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_dta() with the correct arguments"
+   }
+  ]
+ },
+ "8|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "x": "museum_report",
+       "file": "'museum_2026.csv'"
+      }
+     }
+    ],
+    "say": "write.csv() with the data frame and file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "row.names": "FALSE"
+      }
+     }
+    ],
+    "say": "row.names = FALSE"
+   }
+  ]
+ },
+ "8|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "loan_data",
+    "args": {
+     "x": "Year",
+     "y": "Approved_Loans"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_line",
+    "args": {
+     "color": "'darkgreen'"
+    },
+    "opt": [],
+    "say": "geom_line() with color = \"darkgreen\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "8|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "house_data",
+    "say": "ggplot() with house_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Built_Up"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "200"
+    },
+    "opt": [],
+    "say": "geom_histogram() with binwidth = 200"
+   }
+  ]
+ },
+ "8|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "fewer|wider|less bar|broader|smooth|less number",
+    "say": "change in appearance"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "detail|hid|lost|lose|loss|pattern|shape|informat|peak",
+    "say": "one disadvantage"
+   }
+  ],
+  "written": true
+ },
+ "8|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "house_data",
+    "say": "ggplot() with house_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "House_Type",
+     "y": "Price_K"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_boxplot",
+    "args": {},
+    "opt": [],
+    "say": "geom_boxplot()"
+   }
+  ]
+ },
+ "8|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "fillmap",
+    "v": "House_Type",
+    "say": "fill = House_Type inside aes()"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xlab",
+    "say": "X axis label"
+   },
+   {
+    "m": 1,
+    "k": "ylab",
+    "say": "Y axis label"
+   }
+  ]
+ },
+ "8|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "median",
+    "m": 1,
+    "items": [
+     [
+      "condo",
+      330,
+      370
+     ],
+     [
+      "semi",
+      680,
+      720
+     ],
+     [
+      "terrace",
+      430,
+      470
+     ]
+    ],
+    "say": "median values"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<!than )(?<!than the )(semi)[^.;]{0,60}(larg|wide|spread|big|long)|(larg|wide|spread|big|long)[^.;]{0,50}(?<!than )(?<!than the )(semi)",
+    "say": "largest spread"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "condo & outlier|650 & \\bone\\b|\\b1\\b|650|\\ban?\\b",
+    "say": "the outlier"
+   }
+  ],
+  "written": true
+ },
+ "8|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "8|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "sum",
+    "d": "blood_data",
+    "c": "Bags",
+    "say": "sum(), blood_data$Bags and na.rm = TRUE"
+   }
+  ]
+ },
+ "8|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 2,
+    "k": "sumisna",
+    "d": "blood_data",
+    "c": "New_Donors",
+    "say": "sum(is.na(...)) on the correct column"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<![\\d.])3(?!\\.?\\d)|three",
+    "say": "the value returned"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "reliab|60 ?%|caution|half|majorit|not accurate|inaccura|represent|bias|too few",
+    "say": "reliability of the average"
+   }
+  ],
+  "written": true
+ },
+ "8|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "class_data",
+    "args": [
+     "Class",
+     "Students"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "class_data",
+    "args": [
+     "Students<20"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "8|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "fee_rank",
+    "d": "class_data",
+    "say": "fee_rank <- class_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "class_data",
+    "args": [
+     "desc(Fee_RM)"
+    ],
+    "alts": [
+     [
+      "-Fee_RM"
+     ]
+    ],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "8|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "durian_renamed",
+    "d": "durian_data",
+    "say": "durian_renamed <- durian_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Tree_Count",
+    "old": "Trees",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "8|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "durian_data",
+    "fn": "mutate",
+    "say": "pipe from durian_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Revenue",
+    "ex": "Harvest_kg*Price_kg",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "8|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "durian_summary",
+    "d": "durian_data",
+    "say": "durian_summary <- durian_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "durian_data",
+    "args": [
+     "District"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Total_Revenue",
+    "fn": "sum",
+    "c": "Revenue",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "9|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_sav",
+      "args": {
+       "file": "'solar_survey.sav'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_spss",
+      "args": {
+       "file": "'solar_survey.sav'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_sav() with the correct arguments"
+   },
+   {
+    "m": 0.5,
+    "k": "assign",
+    "v": "solar_data",
+    "fn": [
+     "read_sav",
+     "read_spss"
+    ],
+    "say": "result stored in solar_data"
+   }
+  ]
+ },
+ "9|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 0.5,
+    "re": "\\.dta.{0,12}read_dta|read_dta\\(?\\)?.{0,12}\\.dta",
+    "say": ".dta"
+   },
+   {
+    "k": "text",
+    "m": 0.5,
+    "re": "\\.xlsx.{0,12}read_excel|read_excel\\(?\\)?.{0,12}\\.xlsx",
+    "say": ".xlsx"
+   },
+   {
+    "k": "text",
+    "m": 0.5,
+    "re": "(?<!read)\\.csv.{0,12}read\\.csv|read\\.csv\\(?\\)?.{0,12}(?<!read)\\.csv",
+    "say": ".csv"
+   },
+   {
+    "k": "text",
+    "m": 0.5,
+    "re": "\\.txt.{0,12}read\\.table|read\\.table\\(?\\)?.{0,12}\\.txt",
+    "say": ".txt"
+   }
+  ],
+  "written": true
+ },
+ "9|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "download|install.{0,80}(once|computer|first time|one time) & load|activat|use|call",
+    "say": "the difference"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "library.{0,90}(every|each|session|always|must)|(every|each|session|always).{0,60}library",
+    "say": "the command for every session"
+   }
+  ],
+  "written": true
+ },
+ "9|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "1",
+       "path": "'panel_output.xlsx'"
+      },
+      "opt": [
+       "sheet"
+      ]
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "1",
+       "path": "'panel_output.xlsx'"
+      },
+      "opt": [
+       "sheet"
+      ]
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "9|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readr",
+    "say": "library(readr)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_csv",
+      "args": {
+       "file": "'tariff.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_csv() with the correct arguments"
+   }
+  ]
+ },
+ "9|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "file": "'sites.txt'"
+      }
+     }
+    ],
+    "say": "import function with the file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "header": "FALSE",
+       "sep": "','",
+       "file": "'sites.txt'"
+      },
+      "opt": [
+       "header"
+      ]
+     }
+    ],
+    "say": "header and sep arguments"
+   }
+  ]
+ },
+ "9|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "stream_data",
+    "args": {
+     "x": "Plan",
+     "y": "Watch_Hours",
+     "fill": "Plan"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_boxplot",
+    "args": {},
+    "opt": [],
+    "say": "geom_boxplot()"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "9|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "growth_data",
+    "say": "ggplot() with growth_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Month",
+     "y": "Active_Users"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_line",
+    "args": {},
+    "opt": [],
+    "say": "geom_line()"
+   }
+  ]
+ },
+ "9|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {
+     "color": "'red'"
+    },
+    "say": "geom_point(color = \"red\")"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\btime|trend|month|chang",
+    "say": "why a line chart is suitable"
+   }
+  ],
+  "written": true
+ },
+ "9|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "stream_data",
+    "say": "ggplot() with stream_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "User_Age"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "10"
+    },
+    "opt": [],
+    "say": "geom_histogram() with binwidth = 10"
+   }
+  ]
+ },
+ "9|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "fill": "'pink'"
+    },
+    "strict": true,
+    "say": "fill colour"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "color": "'black'"
+    },
+    "strict": true,
+    "say": "border colour"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "9|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "symmetr|bell|normal",
+    "say": "shape"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<!\\d)40\\s*(-|to|and|until)\\s*(rm)?50(?!\\d)",
+    "say": "class with the highest frequency"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<!\\d)(3[6-9]|4[0-4])(?!\\d)(?!\\s*(-|to|and)\\s*50)",
+    "say": "number of users aged 60 and above"
+   }
+  ],
+  "written": true
+ },
+ "9|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "9|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "homestay_data",
+    "c": "Income_RM",
+    "say": "mean(), homestay_data$Income_RM and na.rm = TRUE"
+   }
+  ]
+ },
+ "9|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<![\\d.])24(?!\\.?\\d)",
+    "say": "the value used"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "kept|keep|all (five |5 )?(rows|data)|no (data|row)|not (be )?(lost|lose|change|delet)|sample size|complete|remains?",
+    "say": "one advantage"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "not real|artificial|spread|varia|bias|inaccura|not accurate|fake|not actual|estimat|not true",
+    "say": "one disadvantage"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "recommend|na\\.rm|better|suitable|would not",
+    "say": "your recommendation"
+   }
+  ],
+  "written": true
+ },
+ "9|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "archery_data",
+    "args": [
+     "Archer",
+     "Score"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "archery_data",
+    "args": [
+     "Score>270"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "9|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "score_rank",
+    "d": "archery_data",
+    "say": "score_rank <- archery_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "archery_data",
+    "args": [
+     "desc(Score)"
+    ],
+    "alts": [
+     [
+      "-Score"
+     ]
+    ],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "9|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "print_renamed",
+    "d": "print_data",
+    "say": "print_renamed <- print_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Total_Cost",
+    "old": "Print_Cost",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "9|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "print_data",
+    "fn": "mutate",
+    "say": "pipe from print_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Profit",
+    "ex": "Quantity*Unit_Price-Print_Cost",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "9|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "product_summary",
+    "d": "print_data",
+    "say": "product_summary <- print_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "print_data",
+    "args": [
+     "Product"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Profit",
+    "fn": "mean",
+    "c": "Profit",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "10|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1.0,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'parking.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read.csv() with the correct arguments"
+   },
+   {
+    "m": 1.0,
+    "k": "assign",
+    "v": "parking_data",
+    "fn": [
+     "read.csv"
+    ],
+    "say": "result stored in parking_data"
+   }
+  ]
+ },
+ "10|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(first|top) (six|6)|\\b6 rows|six rows",
+    "say": "output of head()"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "number of (row|obs|rec|data)|how many|total (row|number|obs)|count",
+    "say": "output of nrow()"
+   }
+  ],
+  "written": true
+ },
+ "10|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "anyof",
+    "m": 2,
+    "n": 2,
+    "opts": [
+     "software|compatib|open|widely|support|program",
+     "plain|simple|easy|easily|readable",
+     "small|light|\\bsize",
+     "version|independen"
+    ],
+    "say": "two advantages"
+   }
+  ],
+  "written": true
+ },
+ "10|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_sav",
+      "args": {
+       "file": "'parking_survey.sav'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_spss",
+      "args": {
+       "file": "'parking_survey.sav'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_sav() with the correct arguments"
+   }
+  ]
+ },
+ "10|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "'Zone_B'",
+       "path": "'parking_zone.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "'Zone_B'",
+       "path": "'parking_zone.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "10|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "file": "'officers.txt'"
+      }
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'officers.txt'"
+      }
+     },
+     {
+      "fn": "read.csv2",
+      "args": {
+       "file": "'officers.txt'"
+      }
+     }
+    ],
+    "say": "import function with the file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "header": "TRUE",
+       "sep": "';'",
+       "file": "'officers.txt'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'officers.txt'",
+       "header": "TRUE",
+       "sep": "';'"
+      },
+      "opt": [
+       "header"
+      ]
+     },
+     {
+      "fn": "read.csv2",
+      "args": {
+       "file": "'officers.txt'",
+       "header": "TRUE",
+       "sep": "';'"
+      },
+      "opt": [
+       "header",
+       "sep"
+      ]
+     }
+    ],
+    "say": "header and sep arguments"
+   }
+  ]
+ },
+ "10|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "hostel_data",
+    "args": {
+     "x": "Block",
+     "fill": "Meal_Plan"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "position": "'dodge'"
+    },
+    "opt": [],
+    "say": "geom_bar() with position = \"dodge\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "10|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "hostel_data",
+    "say": "ggplot() with hostel_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Study_Hours"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "1"
+    },
+    "opt": [],
+    "say": "geom_histogram() with binwidth = 1"
+   }
+  ]
+ },
+ "10|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "inside|interior|inner|fill.{0,40}(the|of|in) (the )?bars?",
+    "say": "fill"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "border|outline|edge|outside",
+    "say": "color"
+   }
+  ],
+  "written": true
+ },
+ "10|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "hostel_data",
+    "say": "ggplot() with hostel_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Screen_Hours",
+     "y": "Sleep_Hours"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {},
+    "opt": [],
+    "say": "geom_point()"
+   }
+  ]
+ },
+ "10|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {
+     "color": "'blue'"
+    },
+    "strict": true,
+    "say": "geom_point() with color = \"blue\""
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_smooth",
+    "args": {
+     "method": "'lm'"
+    },
+    "also": [
+     "stat_smooth"
+    ],
+    "strict": true,
+    "say": "geom_smooth()"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "10|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "negativ|downward|inverse",
+    "say": "direction"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "strong",
+    "say": "strength"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(more|higher|increas|longer|greater).{0,80}(less|fewer|lower|decreas|reduc|shorter) & sleep",
+    "say": "meaning for the students"
+   }
+  ],
+  "written": true
+ },
+ "10|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "10|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "laundry_data",
+    "c": "Loads",
+    "say": "mean(), laundry_data$Loads and na.rm = TRUE"
+   }
+  ]
+ },
+ "10|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "na\\.omit.{0,80}(row|remov|delet)",
+    "say": "what na.omit() does"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(ignor|exclud|skip|only|during).{0,80}(calculat|mean|na\\b|comput)",
+    "say": "what excluding inside mean() does"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bu1\\b & \\bu3\\b",
+    "say": "the outlets that remain"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(na\\.rm|exclud|mean\\(\\)).{0,120}(better|suitable|small|appropriate|los[ets]|prefer)|(better|suitable|prefer).{0,80}(na\\.rm|exclud|mean\\(\\))",
+    "say": "the better method"
+   }
+  ],
+  "written": true
+ },
+ "10|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "esports_data",
+    "args": [
+     "Player",
+     "Wins"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "esports_data",
+    "args": [
+     "Wins>=27"
+    ],
+    "same": [
+     "Wins>26"
+    ],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "10|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "training_rank",
+    "d": "esports_data",
+    "say": "training_rank <- esports_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "esports_data",
+    "args": [
+     "Training_Hours"
+    ],
+    "alts": [],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "10|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "factory_renamed",
+    "d": "factory_data",
+    "say": "factory_renamed <- factory_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Faulty_Units",
+    "old": "Defects",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "10|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "factory_data",
+    "fn": "mutate",
+    "say": "pipe from factory_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Defect_Percent",
+    "ex": "Defects/Units_Made*100",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "10|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "product_quality",
+    "d": "factory_data",
+    "say": "product_quality <- factory_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "factory_data",
+    "args": [
+     "Product"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Defect",
+    "fn": "mean",
+    "c": "Defect_Percent",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "11|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "readr",
+    "say": "library(readr)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_csv",
+      "args": {
+       "file": "'https://data.gov.my/river_level.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_csv() with the correct arguments"
+   },
+   {
+    "m": 0.5,
+    "k": "assign",
+    "v": "river_data",
+    "fn": [
+     "read_csv"
+    ],
+    "say": "result stored in river_data"
+   }
+  ]
+ },
+ "11|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "latest|updat|current|real|download|automatic|no need|storage|fast|sav(e|ing)",
+    "say": "one advantage"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "internet|connection|offline|\\blink|website|server|broken",
+    "say": "one disadvantage"
+   }
+  ],
+  "written": true
+ },
+ "11|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "anyof",
+    "m": 2,
+    "n": 2,
+    "opts": [
+     "excel|xlsx & read_excel",
+     "spss|\\.sav & read_sav",
+     "stata|\\.dta & read_dta",
+     "\\bsas\\b|sas7bdat & read_sas",
+     "text|\\.txt & read\\.table|read\\.delim|read_tsv",
+     "json & fromjson|read_json"
+    ],
+    "say": "two formats with functions"
+   }
+  ],
+  "written": true
+ },
+ "11|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_dta",
+      "args": {
+       "file": "'flood_victims.dta'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_stata",
+      "args": {
+       "file": "'flood_victims.dta'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_dta() with the correct arguments"
+   }
+  ]
+ },
+ "11|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "2",
+       "path": "'relief_centre.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "2",
+       "path": "'relief_centre.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "11|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "x": "flood_summary",
+       "file": "'flood_2026.csv'"
+      }
+     }
+    ],
+    "say": "write.csv() with the data frame and file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "row.names": "FALSE"
+      }
+     }
+    ],
+    "say": "row.names = FALSE"
+   }
+  ]
+ },
+ "11|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "mobile_data",
+    "args": {
+     "x": "Data_GB",
+     "y": "Monthly_Bill"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {
+     "color": "'red'"
+    },
+    "opt": [],
+    "say": "geom_point() with color = \"red\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "11|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "mobile_data",
+    "say": "ggplot() with mobile_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Customer_Type",
+     "fill": "Network"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "position": "'fill'"
+    },
+    "opt": [],
+    "say": "geom_bar() with position = \"fill\""
+   }
+  ]
+ },
+ "11|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "size|different number|unequal|height|300|more student|not (the )?same",
+    "say": "the groups have different sizes"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "proportion|percent|same height|share|fair|0 to 1|equal",
+    "say": "why proportions are fairer"
+   }
+  ],
+  "written": true
+ },
+ "11|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "mobile_data",
+    "say": "ggplot() with mobile_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Customer_Type",
+     "y": "Monthly_Bill"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_boxplot",
+    "args": {},
+    "opt": [],
+    "say": "geom_boxplot()"
+   }
+  ]
+ },
+ "11|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "fillmap",
+    "v": "Customer_Type",
+    "say": "fill = Customer_Type inside aes()"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xlab",
+    "say": "X axis label"
+   },
+   {
+    "m": 1,
+    "k": "ylab",
+    "say": "Y axis label"
+   }
+  ]
+ },
+ "11|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "median",
+    "m": 1,
+    "items": [
+     [
+      "student",
+      35,
+      45
+     ],
+     [
+      "working",
+      95,
+      105
+     ]
+    ],
+    "say": "median values"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "student.{0,80}outlier|outlier.{0,80}student|110",
+    "say": "the outlier"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<!than )student & narrow|small|short|less spread|less varia",
+    "say": "more consistent group with a reason"
+   }
+  ],
+  "written": true
+ },
+ "11|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "11|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "pharmacy_data",
+    "c": "Sales_RM",
+    "say": "mean(), pharmacy_data$Sales_RM and na.rm = TRUE"
+   }
+  ]
+ },
+ "11|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "valid_customers",
+    "d": "pharmacy_data",
+    "say": "valid_customers <- pharmacy_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "pharmacy_data",
+    "args": [
+     "!is.na(Customers)"
+    ],
+    "say": "filter() condition"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<![\\w.])3(?!\\.?\\d)|three & (?<![\\w.])1(?!\\.?\\d)|\\bone\\b",
+    "say": "number of rows in each dataset"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "only.{0,60}customer|(any|other|all|every) column|any (other )?(variable|na)|other variable",
+    "say": "why they differ"
+   }
+  ],
+  "written": true
+ },
+ "11|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "runner_data",
+    "args": [
+     "Runner",
+     "Finish_Min"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "runner_data",
+    "args": [
+     "Finish_Min<120"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "11|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "finish_rank",
+    "d": "runner_data",
+    "say": "finish_rank <- runner_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "runner_data",
+    "args": [
+     "Finish_Min"
+    ],
+    "alts": [],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "11|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "dairy_renamed",
+    "d": "dairy_data",
+    "say": "dairy_renamed <- dairy_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Herd_Size",
+    "old": "Cows",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "11|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "dairy_data",
+    "fn": "mutate",
+    "say": "pipe from dairy_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Milk_per_Cow",
+    "ex": "Milk_Litres/Cows",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "11|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "state_summary",
+    "d": "dairy_data",
+    "say": "state_summary <- dairy_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "dairy_data",
+    "args": [
+     "State"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Milk",
+    "fn": "mean",
+    "c": "Milk_per_Cow",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "12|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "'February'",
+       "path": "'petshop_sales.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "'February'",
+       "path": "'petshop_sales.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   },
+   {
+    "m": 0.5,
+    "k": "assign",
+    "v": "feb_sales",
+    "fn": [
+     "read_excel",
+     "read_xlsx"
+    ],
+    "say": "result stored in feb_sales"
+   }
+  ]
+ },
+ "12|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "first|january|sheet 1",
+    "say": "the sheet imported"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "default|automatic|not specif|no sheet",
+    "say": "the reason"
+   }
+  ],
+  "written": true
+ },
+ "12|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "plain|text|comma|not (a )?csv|(only|for).{0,20}csv|excel (file|work|format)|workbook",
+    "say": "why read.csv() fails"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "read_excel|read_xlsx",
+    "say": "the correct function"
+   }
+  ],
+  "written": true
+ },
+ "12|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readr",
+    "say": "library(readr)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_csv",
+      "args": {
+       "file": "'suppliers.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_csv() with the correct arguments"
+   }
+  ]
+ },
+ "12|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_sav",
+      "args": {
+       "file": "'customer_poll.sav'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_spss",
+      "args": {
+       "file": "'customer_poll.sav'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_sav() with the correct arguments"
+   }
+  ]
+ },
+ "12|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "x": "feb_clean",
+       "file": "'february_final.csv'"
+      }
+     }
+    ],
+    "say": "write.csv() with the data frame and file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "row.names": "FALSE"
+      }
+     }
+    ],
+    "say": "row.names = FALSE"
+   }
+  ]
+ },
+ "12|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "flight_data",
+    "args": {
+     "x": "Delay_Min"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "15",
+     "fill": "'skyblue'"
+    },
+    "opt": [],
+    "say": "geom_histogram() with binwidth = 15, fill = \"skyblue\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "12|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "flight_data",
+    "say": "ggplot() with flight_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Distance_km",
+     "y": "Fare_RM",
+     "color": "Airport"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {},
+    "opt": [],
+    "say": "geom_point()"
+   }
+  ]
+ },
+ "12|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "variable|column|group|categor|each|depend|legend",
+    "say": "inside aes()"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "fix|same|constant|single|one colou?r|all (the )?points|no legend",
+    "say": "outside aes()"
+   }
+  ],
+  "written": true
+ },
+ "12|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "flight_data",
+    "say": "ggplot() with flight_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Airport",
+     "fill": "Status"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "position": "'dodge'"
+    },
+    "opt": [],
+    "say": "geom_bar() with position = \"dodge\""
+   }
+  ]
+ },
+ "12|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "color": "'black'"
+    },
+    "strict": true,
+    "say": "border colour"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xlab",
+    "say": "X axis label"
+   },
+   {
+    "m": 1,
+    "k": "ylab",
+    "say": "Y axis label"
+   }
+  ]
+ },
+ "12|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(highest|most|largest|60).{0,60}subang|subang.{0,60}(highest|most|60|largest)",
+    "say": "airport with the most delays"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<!\\d)40(?!\\d) & (?<!\\d)25(?!\\d)",
+    "say": "the two percentages",
+    "part": true
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "subang.{0,80}(better|smaller|lower|less)|(better|lower|smaller|less)[^.;]{0,60}(?<!than )subang",
+    "say": "the better airport"
+   }
+  ],
+  "written": true
+ },
+ "12|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "12|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "charity_data",
+    "c": "Amount_RM",
+    "say": "mean(), charity_data$Amount_RM and na.rm = TRUE"
+   }
+  ]
+ },
+ "12|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\be2\\b & \\be5\\b",
+    "say": "rows that remain"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "2,?750",
+    "say": "the trainee's average"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "other (column|variable)|\\be1\\b|\\be3\\b",
+    "say": "why the averages differ"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "3,?250|\\bii\\b|na\\.rm|my answer|all (the )?(four|4|available|recorded) & better|accura|all|more data|reliab",
+    "say": "which answer is better"
+   }
+  ],
+  "written": true
+ },
+ "12|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "agent_data",
+    "args": [
+     "Agent",
+     "Satisfaction"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "agent_data",
+    "args": [
+     "Satisfaction>85"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "12|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "call_rank",
+    "d": "agent_data",
+    "say": "call_rank <- agent_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "agent_data",
+    "args": [
+     "desc(Calls)"
+    ],
+    "alts": [
+     [
+      "-Calls"
+     ]
+    ],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "12|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "course_renamed",
+    "d": "course_data",
+    "say": "course_renamed <- course_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Enrolment",
+    "old": "Registered",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "12|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "course_data",
+    "fn": "mutate",
+    "say": "pipe from course_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Completion_Rate",
+    "ex": "Completed/Registered*100",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "12|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "field_summary",
+    "d": "course_data",
+    "say": "field_summary <- course_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "course_data",
+    "args": [
+     "Field"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Rate",
+    "fn": "mean",
+    "c": "Completion_Rate",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "13|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "file": "'accidents.txt'"
+      }
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'accidents.txt'"
+      }
+     },
+     {
+      "fn": "read.delim",
+      "args": {
+       "file": "'accidents.txt'"
+      }
+     }
+    ],
+    "say": "import function with the file name"
+   },
+   {
+    "m": 0.5,
+    "k": "assign",
+    "v": "accident_data",
+    "fn": [
+     "read.table",
+     "read.csv",
+     "read.delim"
+    ],
+    "say": "result stored in accident_data"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "header": "TRUE",
+       "sep": "'\\t'",
+       "file": "'accidents.txt'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'accidents.txt'",
+       "header": "TRUE",
+       "sep": "'\\t'"
+      },
+      "opt": [
+       "header"
+      ]
+     },
+     {
+      "fn": "read.delim",
+      "args": {
+       "file": "'accidents.txt'",
+       "header": "TRUE",
+       "sep": "'\\t'"
+      },
+      "opt": [
+       "header",
+       "sep"
+      ]
+     }
+    ],
+    "say": "header and sep arguments"
+   }
+  ]
+ },
+ "13|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(one|single|1) (single )?column|not (be )?separat|combin|together",
+    "say": "all values in one column"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "cannot|can't|unable|wrong|incorrect|error|analys|access",
+    "say": "effect on the analysis"
+   }
+  ],
+  "written": true
+ },
+ "13|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bstr\\b.{0,120}(structure|type|class)",
+    "say": "str()"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "summary.{0,160}(min|mean|median|statistic|max|descriptive)",
+    "say": "summary()"
+   }
+  ],
+  "written": true
+ },
+ "13|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "'Week_2'",
+       "path": "'patrol_schedule.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "'Week_2'",
+       "path": "'patrol_schedule.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "13|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_dta",
+      "args": {
+       "file": "'road_users.dta'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_stata",
+      "args": {
+       "file": "'road_users.dta'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_dta() with the correct arguments"
+   }
+  ]
+ },
+ "13|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "x": "accident_clean",
+       "file": "'accident_final.csv'"
+      }
+     }
+    ],
+    "say": "write.csv() with the data frame and file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "row.names": "FALSE"
+      }
+     }
+    ],
+    "say": "row.names = FALSE"
+   }
+  ]
+ },
+ "13|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "weekly_login",
+    "args": {
+     "x": "Week",
+     "y": "Total_Login"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_line",
+    "args": {
+     "color": "'purple'"
+    },
+    "opt": [],
+    "say": "geom_line() with color = \"purple\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "13|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "learn_data",
+    "say": "ggplot() with learn_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Mode",
+     "y": "Login_Count"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_boxplot",
+    "args": {},
+    "opt": [],
+    "say": "geom_boxplot()"
+   }
+  ]
+ },
+ "13|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "median|\\bq2\\b",
+    "say": "the thick line"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "interquartile|inter-quartile|\\biqr\\b|q3|middle 50|50 ?%|quartile",
+    "say": "the length of the box"
+   }
+  ],
+  "written": true
+ },
+ "13|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "learn_data",
+    "say": "ggplot() with learn_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Quiz_Score"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "10"
+    },
+    "opt": [],
+    "say": "geom_histogram() with binwidth = 10"
+   }
+  ]
+ },
+ "13|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "fill": "'yellow'"
+    },
+    "strict": true,
+    "say": "fill colour"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "color": "'brown'"
+    },
+    "strict": true,
+    "say": "border colour"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "13|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "left|negativ",
+    "say": "shape"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "mean.{0,40}(less|lower|smaller|<).{0,30}median|median.{0,40}(greater|higher|larger|bigger|more|>).{0,30}mean",
+    "say": "mean compared with median"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "eas(y|ier)|not (so |very )?(difficult|hard)|most.{0,40}(high|well|good|above)|simple",
+    "say": "difficulty of the quiz"
+   }
+  ],
+  "written": true
+ },
+ "13|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "13|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "plant_data",
+    "c": "Water_ml",
+    "say": "mean(), plant_data$Water_ml and na.rm = TRUE"
+   }
+  ]
+ },
+ "13|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(\\b0\\b|zero|method 1).{0,140}(false|wrong|bias|lower|reduc|incorrect|inaccura|underest|cannot|not |decreas|fall)",
+    "say": "effect of method 1"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(delet|remov|method 2|\\(2\\)).{0,140}(los[ets]|reduc|fewer|smaller)",
+    "say": "effect of method 2"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(method 3|\\(3\\)|na\\.rm|exclud).{0,140}(four|\\b4\\b|no other|keep|kept|only|remain|not lost|all|without)",
+    "say": "effect of method 3"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(recommend|best|most suitable|better|choose).{0,60}(\\b3\\b|third|na\\.rm|exclud)|(\\b3\\b|third|na\\.rm|exclud).{0,60}(recommend|best|most suitable|better)",
+    "say": "your recommendation"
+   }
+  ],
+  "written": true
+ },
+ "13|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "chef_data",
+    "args": [
+     "Contestant",
+     "Score"
+    ],
+    "say": "select() variables",
+    "after": "filter"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "chef_data",
+    "args": [
+     "Score>80",
+     "Cook_Min<50"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "13|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "chef_rank",
+    "d": "chef_data",
+    "say": "chef_rank <- chef_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "chef_data",
+    "args": [
+     "desc(Score)"
+    ],
+    "alts": [
+     [
+      "-Score"
+     ]
+    ],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "13|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "insurance_renamed",
+    "d": "insurance_data",
+    "say": "insurance_renamed <- insurance_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Policies_Sold",
+    "old": "Policies",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "13|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "insurance_data",
+    "fn": "mutate",
+    "say": "pipe from insurance_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Net_Income",
+    "ex": "Premium_RM-Claims_RM",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "13|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "branch_income",
+    "d": "insurance_data",
+    "say": "branch_income <- insurance_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "insurance_data",
+    "args": [
+     "Branch"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Net",
+    "fn": "mean",
+    "c": "Net_Income",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "14|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_dta",
+      "args": {
+       "file": "'stock_list.dta'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_stata",
+      "args": {
+       "file": "'stock_list.dta'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_dta() with the correct arguments"
+   },
+   {
+    "m": 0.5,
+    "k": "assign",
+    "v": "stock_data",
+    "fn": [
+     "read_dta",
+     "read_stata"
+    ],
+    "say": "result stored in stock_data"
+   }
+  ]
+ },
+ "14|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "x": "stock_data",
+       "file": "'stock_list.csv'"
+      }
+     }
+    ],
+    "say": "write.csv() with the data frame and file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "write.csv",
+      "args": {
+       "row.names": "FALSE"
+      }
+     }
+    ],
+    "say": "row.names = FALSE"
+   }
+  ]
+ },
+ "14|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "row (number|name)|(extra|additional|new|unwanted) (first )?column|index",
+    "say": "what will appear"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "unwanted|extra variable|unnecessary|(named|called|column) x\\b|import|confus|not (a )?(real |actual )?variable|mistak",
+    "say": "the problem"
+   }
+  ],
+  "written": true
+ },
+ "14|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "2",
+       "path": "'price_list.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "2",
+       "path": "'price_list.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "14|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readr",
+    "say": "library(readr)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_csv",
+      "args": {
+       "file": "'https://data.gov.my/retail.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_csv() with the correct arguments"
+   }
+  ]
+ },
+ "14|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "file": "'orders.txt'"
+      }
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'orders.txt'"
+      }
+     },
+     {
+      "fn": "read.csv2",
+      "args": {
+       "file": "'orders.txt'"
+      }
+     }
+    ],
+    "say": "import function with the file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "header": "TRUE",
+       "sep": "';'",
+       "file": "'orders.txt'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'orders.txt'",
+       "header": "TRUE",
+       "sep": "';'"
+      },
+      "opt": [
+       "header"
+      ]
+     },
+     {
+      "fn": "read.csv2",
+      "args": {
+       "file": "'orders.txt'",
+       "header": "TRUE",
+       "sep": "';'"
+      },
+      "opt": [
+       "header",
+       "sep"
+      ]
+     }
+    ],
+    "say": "header and sep arguments"
+   }
+  ]
+ },
+ "14|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "workshop_data",
+    "args": {
+     "x": "Vehicle",
+     "fill": "Service_Type"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "position": "'stack'"
+    },
+    "opt": [
+     "position"
+    ],
+    "say": "geom_bar() with position = \"stack\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "14|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "workshop_data",
+    "say": "ggplot() with workshop_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Repair_Hours",
+     "y": "Repair_Cost"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {},
+    "opt": [],
+    "say": "geom_point()"
+   }
+  ]
+ },
+ "14|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "aescolor",
+    "m": 1,
+    "v": "Service_Type",
+    "say": "color = Service_Type inside aes()"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "compar|distinguish|identify|see |pattern|easier|differentiat|clear",
+    "say": "one benefit"
+   }
+  ],
+  "written": true
+ },
+ "14|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "income_data",
+    "say": "ggplot() with income_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Month",
+     "y": "Income_K"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_line",
+    "args": {},
+    "opt": [],
+    "say": "geom_line()"
+   }
+  ]
+ },
+ "14|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_line",
+    "args": {
+     "color": "'blue'"
+    },
+    "strict": true,
+    "say": "geom_line() with color = \"blue\""
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_point",
+    "args": {},
+    "also": [],
+    "strict": true,
+    "say": "geom_point()"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "14|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(highest|max|peak).{0,30}(?<!\\d)11(?!\\d)|(?<!\\d)11(?!\\d).{0,25}(highest|max|peak)|(highest|max|peak).{0,20}nov & (lowest|min).{0,30}(?<!\\d)3(?!\\d)|(?<!\\d)3(?!\\d).{0,25}(lowest|min)|(lowest|min).{0,20}mar",
+    "say": "highest and lowest months",
+    "part": true
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "increas|upward|rising|grow|positiv|going up",
+    "say": "overall trend"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(increas|chang|differen|=|ris|more).{0,40}(?<!\\d)(18|19|20|21|22)(?![\\d])|(?<!\\d)(18|19|20|21|22)(,000|k| thousand)?.{0,20}(increas|more|higher)",
+    "say": "change in income"
+   }
+  ],
+  "written": true
+ },
+ "14|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "14|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "ride_data",
+    "c": "Riders",
+    "say": "mean(), ride_data$Riders and na.rm = TRUE"
+   }
+  ]
+ },
+ "14|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\b0\\b|zero|no rows?|none|nothing",
+    "say": "number of rows that remain"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "maintenance.{0,80}(most|\\b3\\b|three|60)|most.{0,40}(missing|\\bna\\b)",
+    "say": "Maintenance has the most NA values"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(3|three) (complete )?(rows|rides)|three.{0,20}(remain|complete)|\\br1\\b.{0,20}\\br3\\b.{0,20}\\br5\\b",
+    "say": "rows kept after deleting the column"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "los[ets]|no longer|cannot.{0,60}(maintenance|cost|analy)|\\br2\\b.{0,20}\\br4\\b",
+    "say": "one disadvantage"
+   }
+  ],
+  "written": true
+ },
+ "14|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "bowling_data",
+    "args": [
+     "Bowler",
+     "Strikes"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "bowling_data",
+    "args": [
+     "Strikes>=48"
+    ],
+    "same": [
+     "Strikes>47"
+    ],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "14|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "score_table",
+    "d": "bowling_data",
+    "say": "score_table <- bowling_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "bowling_data",
+    "args": [
+     "desc(Avg_Score)"
+    ],
+    "alts": [
+     [
+      "-Avg_Score"
+     ]
+    ],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "14|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "project_renamed",
+    "d": "project_data",
+    "say": "project_renamed <- project_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Duration_Months",
+    "old": "Duration",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "14|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "project_data",
+    "fn": "mutate",
+    "say": "pipe from project_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Overrun_K",
+    "ex": "Actual_K-Budget_K",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "14|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "type_summary",
+    "d": "project_data",
+    "say": "type_summary <- project_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "project_data",
+    "args": [
+     "Type"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Overrun",
+    "fn": "mean",
+    "c": "Overrun_K",
+    "say": "summarise() calculation"
+   }
+  ]
+ },
+ "15|1|a.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1.0,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'dengue_cases.csv'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read.csv() with the correct arguments"
+   },
+   {
+    "m": 1.0,
+    "k": "assign",
+    "v": "dengue_data",
+    "fn": [
+     "read.csv"
+    ],
+    "say": "result stored in dengue_data"
+   }
+  ]
+ },
+ "15|1|a.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "dengue_clean\\W{0,4}.{0,60}(not|without|remov|no quot|should|shouldn't)|(not|without|remov).{0,60}dengue_clean|data frame.{0,50}(not|without|remov|no quot)",
+    "say": "data frame name without quotation marks"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(dengue_final|file ?name|output file).{0,60}(quot|string|need|must)|(add|need|put|miss)\\w*.{0,30}quot.{0,60}(file|dengue_final)",
+    "say": "file name inside quotation marks"
+   }
+  ],
+  "written": true,
+  "full_if": {
+   "k": "call",
+   "alts": [
+    {
+     "fn": "write.csv",
+     "args": {
+      "x": "dengue_clean",
+      "file": "'dengue_final.csv'",
+      "row.names": "FALSE"
+     }
+    }
+   ]
+  }
+ },
+ "15|1|a.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "read_csv.{0,25}readr|readr.{0,25}read_csv",
+    "say": "package of read_csv()"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "read_dta.{0,25}haven|haven.{0,25}read_dta",
+    "say": "package of read_dta()"
+   }
+  ],
+  "written": true
+ },
+ "15|1|b.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "readxl",
+    "say": "library(readxl)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_excel",
+      "args": {
+       "sheet": "3",
+       "path": "'clinic_list.xlsx'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_xlsx",
+      "args": {
+       "sheet": "3",
+       "path": "'clinic_list.xlsx'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_excel() with the correct arguments"
+   }
+  ]
+ },
+ "15|1|b.ii": {
+  "marks": 1,
+  "criteria": [
+   {
+    "m": 0.5,
+    "k": "lib",
+    "p": "haven",
+    "say": "library(haven)"
+   },
+   {
+    "m": 0.5,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read_sav",
+      "args": {
+       "file": "'community.sav'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read_spss",
+      "args": {
+       "file": "'community.sav'"
+      },
+      "opt": []
+     }
+    ],
+    "say": "read_sav() with the correct arguments"
+   }
+  ]
+ },
+ "15|1|b.iii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "file": "'mosquito.txt'"
+      }
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'mosquito.txt'"
+      }
+     },
+     {
+      "fn": "read.delim",
+      "args": {
+       "file": "'mosquito.txt'"
+      }
+     }
+    ],
+    "say": "import function with the file name"
+   },
+   {
+    "m": 1,
+    "k": "call",
+    "alts": [
+     {
+      "fn": "read.table",
+      "args": {
+       "header": "TRUE",
+       "sep": "'\\t'",
+       "file": "'mosquito.txt'"
+      },
+      "opt": []
+     },
+     {
+      "fn": "read.csv",
+      "args": {
+       "file": "'mosquito.txt'",
+       "header": "TRUE",
+       "sep": "'\\t'"
+      },
+      "opt": [
+       "header"
+      ]
+     },
+     {
+      "fn": "read.delim",
+      "args": {
+       "file": "'mosquito.txt'",
+       "header": "TRUE",
+       "sep": "'\\t'"
+      },
+      "opt": [
+       "header",
+       "sep"
+      ]
+     }
+    ],
+    "say": "header and sep arguments"
+   }
+  ]
+ },
+ "15|2|a": {
+  "marks": 5,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "ggplot2",
+    "say": "library(ggplot2)"
+   },
+   {
+    "m": 1,
+    "k": "base",
+    "d": "market_data",
+    "args": {
+     "x": "Payment"
+    },
+    "say": "dataset and aes()"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_bar",
+    "args": {
+     "fill": "'darkorange'"
+    },
+    "opt": [],
+    "say": "geom_bar() with fill = \"darkorange\""
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xylab",
+    "say": "X and Y axis labels"
+   }
+  ]
+ },
+ "15|2|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "market_data",
+    "say": "ggplot() with market_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Member",
+     "y": "Bill_RM"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_boxplot",
+    "args": {},
+    "opt": [],
+    "say": "geom_boxplot()"
+   }
+  ]
+ },
+ "15|2|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\+|plus & pipe|%>%|instead|join|layer|should|connect",
+    "say": "the mistake"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_histogram",
+    "args": {
+     "binwidth": "20"
+    },
+    "plus": true,
+    "strict": true,
+    "say": "layers joined with +"
+   }
+  ],
+  "written": true
+ },
+ "15|2|c.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "plotdata",
+    "d": "market_data",
+    "say": "ggplot() with market_data"
+   },
+   {
+    "m": 1,
+    "k": "aes",
+    "args": {
+     "x": "Payment",
+     "y": "Queue_Min"
+    },
+    "say": "aes() mapping"
+   },
+   {
+    "m": 1,
+    "k": "geom",
+    "fn": "geom_boxplot",
+    "args": {},
+    "opt": [],
+    "say": "geom_boxplot()"
+   }
+  ]
+ },
+ "15|2|c.ii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "fillmap",
+    "v": "Payment",
+    "say": "fill = Payment inside aes()"
+   },
+   {
+    "m": 1,
+    "k": "title",
+    "say": "main title"
+   },
+   {
+    "m": 1,
+    "k": "xlab",
+    "say": "X axis label"
+   },
+   {
+    "m": 1,
+    "k": "ylab",
+    "say": "Y axis label"
+   }
+  ]
+ },
+ "15|2|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "k": "median",
+    "m": 1,
+    "items": [
+     [
+      "\\bcard\\b",
+      5.5,
+      6.5
+     ],
+     [
+      "\\bcash\\b",
+      11.5,
+      12.5
+     ],
+     [
+      "e-?\\s?wallet",
+      2.5,
+      3.5
+     ]
+    ],
+    "say": "median values"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "left|negativ",
+    "say": "shape for Cash"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "wallet & low|fast|short|small|quick|least|less",
+    "say": "recommendation with a reason"
+   }
+  ],
+  "written": true
+ },
+ "15|3|a.i": {
+  "marks": 1,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "\\bna\\b & missing|unknown|cannot|can't|incomplete|\\bna\\b.{3,}\\bna\\b|contain",
+    "say": "the output NA and the reason"
+   }
+  ],
+  "written": true
+ },
+ "15|3|a.ii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 3,
+    "k": "narm",
+    "fn": "mean",
+    "d": "canteen_data",
+    "c": "Waste_kg",
+    "say": "mean(), canteen_data$Waste_kg and na.rm = TRUE"
+   }
+  ]
+ },
+ "15|3|a.iii": {
+  "marks": 4,
+  "criteria": [
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(?<![\\w.])3(?!\\.?\\d)|three",
+    "say": "rows deleted"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "not (be )?(suitable|appropriate|good)|unsuitable|inappropriate|60 ?%|too (much|many)",
+    "say": "small dataset"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "na\\.rm|replac|exclud",
+    "say": "better way for the small dataset"
+   },
+   {
+    "k": "text",
+    "m": 1,
+    "re": "(5,? ?000|large|second|big|other|another).{0,140}(suitable|acceptable|appropriate|fine|can be used|ok\\b|0\\.2|small)",
+    "say": "large dataset"
+   }
+  ],
+  "written": true
+ },
+ "15|3|b.i": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "lib",
+    "p": "dplyr",
+    "say": "library(dplyr)"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "select",
+    "d": "volunteer_data",
+    "args": [
+     "Name",
+     "Hours"
+    ],
+    "say": "select() variables"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "filter",
+    "d": "volunteer_data",
+    "args": [
+     "Hours>40"
+    ],
+    "same": [],
+    "say": "filter() condition"
+   }
+  ]
+ },
+ "15|3|b.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "event_rank",
+    "d": "volunteer_data",
+    "say": "event_rank <- volunteer_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "arrange",
+    "d": "volunteer_data",
+    "args": [
+     "Events"
+    ],
+    "alts": [],
+    "say": "arrange() in the correct order"
+   }
+  ]
+ },
+ "15|3|c.i": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "charge_renamed",
+    "d": "charge_data",
+    "say": "charge_renamed <- charge_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "rename",
+    "new": "Total_Sessions",
+    "old": "Sessions",
+    "say": "rename(new name = old name)"
+   }
+  ]
+ },
+ "15|3|c.ii": {
+  "marks": 2,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "uses",
+    "d": "charge_data",
+    "fn": "mutate",
+    "say": "pipe from charge_data"
+   },
+   {
+    "m": 1,
+    "k": "mutate",
+    "new": "Energy_per_Session",
+    "ex": "Energy_kWh/Sessions",
+    "say": "mutate() formula"
+   }
+  ]
+ },
+ "15|3|c.iii": {
+  "marks": 3,
+  "criteria": [
+   {
+    "m": 1,
+    "k": "from",
+    "out": "highway_summary",
+    "d": "charge_data",
+    "say": "highway_summary <- charge_data %>%"
+   },
+   {
+    "m": 1,
+    "k": "verb",
+    "fn": "group_by",
+    "d": "charge_data",
+    "args": [
+     "Highway"
+    ],
+    "say": "group_by()"
+   },
+   {
+    "m": 1,
+    "k": "summ",
+    "new": "Avg_Energy",
+    "fn": "mean",
+    "c": "Energy_per_Session",
+    "say": "summarise() calculation"
+   }
+  ]
+ }
+}

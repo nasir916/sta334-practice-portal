@@ -1,6 +1,26 @@
 import fitz
 import os
 import datetime
+import html
+import re
+
+def esc(text):
+    """Keep < and > in R code visible, and keep indentation and line breaks."""
+    t = html.escape(str(text), quote=False).replace("\n", "<br>")
+    return re.sub(r" {2,}", lambda m: "&nbsp;" * len(m.group()), t)
+
+PAGE_DIV = """<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1e293b; padding: 15px;">"""
+RECT = fitz.Rect(36, 36, 559, 806)
+
+def fits(body):
+    """True if the content fits on one page without being shrunk."""
+    tmp = fitz.open()
+    spare, _ = tmp.new_page().insert_htmlbox(RECT, body + "</div>", scale_low=1)
+    tmp.close()
+    return spare >= 0
+
+def draw(doc, body):
+    doc.new_page().insert_htmlbox(RECT, body + "</div>")
 
 def generate_student_pdf(student_name, student_id, set_idx, questions_data, student_answers, grading_results, output_dir):
     """
@@ -12,8 +32,11 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
     # Create output directory if it doesn't exist
     os.makedirs(output_dir, exist_ok=True)
     
-    # Naming convention: StudentNAMEs - Student ID.pdf
-    pdf_filename = f"{student_name} - {student_id}.pdf"
+    # Naming convention: StudentNAMEs - Student ID.pdf (without characters unsafe in file names)
+    safe = lambda t: re.sub(r'[\\/:*?"<>|\x00-\x1f]', "", str(t)).strip(" .")[:80] or "student"
+    file_name, file_id = safe(student_name), safe(student_id)
+    student_name, student_id = esc(student_name), esc(student_id)
+    pdf_filename = f"{file_name} - {file_id}.pdf"
     pdf_path = os.path.join(output_dir, pdf_filename)
     
     # Create PDF document
@@ -131,8 +154,6 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
         if not q_data:
             continue
             
-        page = doc.new_page()
-        
         # Build HTML content for this page
         html_q = f"""
         <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1e293b; padding: 15px;">
@@ -143,7 +164,7 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
         
         if q_data.get('context'):
             # Escape double quotes and clean paragraphs
-            clean_context = q_data['context'].replace('\n', '<br>')
+            clean_context = esc(q_data['context'])
             html_q += f"""
             <div style="background-color: #f8fafc; border-left: 4px solid #3b82f6; padding: 10px; border-radius: 0 4px 4px 0; margin-bottom: 20px; font-size: 11px; line-height: 1.5; color: #475569;">
                 <strong>Context/Instructions:</strong><br>
@@ -151,7 +172,10 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
             </div>
             """
             
+        # Parts flow onto further pages when they do not fit at normal size
+        page_html, has_part = html_q, False
         for sq in q_data['subquestions']:
+            html_q = ""
             sub_no = sq['sub_no']
             ref_key = (q_no, sub_no)
             res = grading_results.get(ref_key, {'score': 0.0, 'max_marks': 0, 'feedback': 'No results'})
@@ -160,7 +184,7 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
             max_m = res['max_marks']
             student_ans = student_answers.get(ref_key, "").strip()
             ref_ans = sq.get('reference_answer', "").strip()
-            feedback = res['feedback']
+            feedback = esc(res['feedback'])
             
             if score == max_m:
                 status_title = "CORRECT"
@@ -178,7 +202,7 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
                 box_border = "#fecaca" # light red
                 box_bg = "#fef2f2"
                 
-            clean_text = sq['text'].replace('\n', '<br>')
+            clean_text = esc(sq['text'])
             html_q += f"""
             <div style="margin-bottom: 20px; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px;">
                 <div style="font-weight: bold; font-size: 12px; color: #0f172a; margin-bottom: 8px;">
@@ -188,7 +212,7 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
             """
             
             # Render student answer
-            display_student = student_ans.replace('\n', '<br>') if student_ans else "<i>(Empty / No answer submitted)</i>"
+            display_student = esc(student_ans) if student_ans else "<i>(Empty / No answer submitted)</i>"
             html_q += f"""
                 <div style="font-size: 11px; margin-bottom: 8px;">
                     <span style="font-weight: 600; color: #475569;">Student's Submission:</span>
@@ -200,7 +224,7 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
             
             # Show Reference Answer if student did not get full marks
             if score < max_m:
-                display_ref = ref_ans.replace('\n', '<br>')
+                display_ref = esc(ref_ans)
                 html_q += f"""
                 <div style="font-size: 11px; margin-bottom: 8px;">
                     <span style="font-weight: 600; color: #b45309;">Correct Answer Scheme:</span>
@@ -223,11 +247,13 @@ def generate_student_pdf(student_name, student_id, set_idx, questions_data, stud
             </div>
             """
             
-        html_q += "</div>"
+            if has_part and not fits(page_html + html_q):
+                draw(doc, page_html)
+                page_html = PAGE_DIV
+            page_html += html_q
+            has_part = True
         
-        # Draw onto page
-        rect = fitz.Rect(36, 36, 559, 806)
-        page.insert_htmlbox(rect, html_q)
+        draw(doc, page_html)
         
     # Save the compiled document
     doc.save(pdf_path)

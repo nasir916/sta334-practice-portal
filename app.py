@@ -22,7 +22,16 @@ CONFIG_PATH = os.path.join(WORKSPACE_DIR, "config.json")
 DATA_PATH = os.path.join(WORKSPACE_DIR, "practice_sets.json")
 
 # Load configuration (like Google Apps Script URL)
+def get_secret(name):
+    try:
+        return str(st.secrets.get(name, "")).strip()
+    except Exception:  # no secrets file
+        return ""
+
 def load_config():
+    # On Streamlit Cloud the URL is kept in the app's Secrets
+    if get_secret("google_apps_script_url"):
+        return {"google_apps_script_url": get_secret("google_apps_script_url")}
     if os.path.exists(CONFIG_PATH):
         try:
             with open(CONFIG_PATH, 'r', encoding='utf-8') as f:
@@ -220,19 +229,20 @@ practice_data = load_practice_data()
 # Inject styling
 inject_custom_css()
 
-# Timer parameters
-TIME_LIMIT_MINUTES = 60
-TIME_LIMIT_SECONDS = TIME_LIMIT_MINUTES * 60
+# Timer: 60 minutes unless the practice set has its own limit
+def time_limit_seconds():
+    s = next((s for s in practice_data if s['practice_set'] == st.session_state.selected_set_idx), {})
+    return s.get("time_limit_minutes", 60) * 60
 
 # Render Timer component in sidebar
 def render_timer():
     if st.session_state.session_active and st.session_state.start_time:
         elapsed = time.time() - st.session_state.start_time
-        time_left = max(0, int(TIME_LIMIT_SECONDS - elapsed))
+        time_left = max(0, int(time_limit_seconds() - elapsed))
         
         # Check for auto-submit
         if time_left <= 0:
-            st.session_state.elapsed_time = TIME_LIMIT_SECONDS
+            st.session_state.elapsed_time = time_limit_seconds()
             st.session_state.session_active = False
             st.session_state.session_finished = True
             submit_quiz()
@@ -437,22 +447,26 @@ if not st.session_state.session_active and not st.session_state.session_finished
                 st.rerun()
 
     # Admin Configurations in Sidebar / Expander
-    st.markdown("---")
-    with st.expander("⚙️ Lecturer Admin & Upload Setup"):
-        st.markdown("""
-        Configure the **Google Apps Script Web App URL** to enable automated file submissions directly to your Google Drive folder.
-        """)
-        
-        new_url = st.text_input(
-            "Google Apps Script Web App URL:",
-            value=config.get("google_apps_script_url", ""),
-            placeholder="https://script.google.com/macros/s/.../exec"
-        )
-        
-        if st.button("Save Admin Configuration"):
-            config["google_apps_script_url"] = new_url.strip()
-            save_config(config)
-            st.success("Google Apps Script URL saved successfully!")
+    # Needs admin_password in the app's Secrets, so students cannot change
+    # where the reports are sent.
+    admin_password = get_secret("admin_password")
+    if admin_password:
+        st.markdown("---")
+        with st.expander("⚙️ Lecturer Admin & Upload Setup"):
+            entered = st.text_input("Lecturer password:", type="password")
+            if entered and entered != admin_password:
+                st.error("Wrong password.")
+            elif entered:
+                st.markdown("Configure the **Google Apps Script Web App URL** to send student reports to your Google Drive folder.")
+                new_url = st.text_input(
+                    "Google Apps Script Web App URL:",
+                    value=config.get("google_apps_script_url", ""),
+                    placeholder="https://script.google.com/macros/s/.../exec"
+                )
+                if st.button("Save Admin Configuration"):
+                    config["google_apps_script_url"] = new_url.strip()
+                    save_config(config)
+                    st.success("Google Apps Script URL saved successfully!")
 
 # 2. QUIZ SESSION PAGE
 elif st.session_state.session_active:
@@ -475,7 +489,10 @@ elif st.session_state.session_active:
         
         # Render question context
         if q['context']:
-            st.markdown(f"<div style='font-style: italic; color: #e2e8f0; line-height: 1.5; margin-bottom: 15px;'>{q['context']}</div>", unsafe_allow_html=True)
+            if q.get('context_md'):
+                st.markdown(q['context_md'])
+            else:
+                st.markdown(f"<div style='font-style: italic; color: #e2e8f0; line-height: 1.5; margin-bottom: 15px;'>{q['context']}</div>", unsafe_allow_html=True)
             
         # Render question level assets (Tables)
         for asset in q.get('assets', []):
@@ -489,8 +506,21 @@ elif st.session_state.session_active:
             sub_no = sq['sub_no']
             key = (q['question_no'], sub_no)
             
+            # Introduction and dataset shared by a group of parts (a, b, c)
+            if sq.get('stem'):
+                st.markdown(sq['stem'])
+                for asset in sq.get('stem_assets', []):
+                    st.write(f"**{asset.get('label', 'Dataset:')}**")
+                    render_table(asset)
+                    st.markdown("<br>", unsafe_allow_html=True)
+            
             st.markdown("<div class='subq-card'>", unsafe_allow_html=True)
-            st.markdown(f"**{sub_no}) {sq['text']}** <span style='color: #a78bfa;'>({sq['marks']} marks)</span>", unsafe_allow_html=True)
+            mark_word = "mark" if sq['marks'] == 1 else "marks"
+            if sq.get('text_md'):
+                st.markdown(f"**{sub_no})** {sq['text_md']}")
+                st.markdown(f"<span style='color: #a78bfa;'>({sq['marks']} {mark_word})</span>", unsafe_allow_html=True)
+            else:
+                st.markdown(f"**{sub_no}) {sq['text']}** <span style='color: #a78bfa;'>({sq['marks']} {mark_word})</span>", unsafe_allow_html=True)
             
             # Subquestion assets (e.g., expected output tables or charts/plots)
             for asset in sq.get('assets', []):
@@ -580,7 +610,7 @@ elif st.session_state.session_finished:
     st.subheader("📁 Performance Report PDF & Submission")
     
     # Load PDF file for download button
-    pdf_filename = f"{st.session_state.student_name} - {st.session_state.student_id}.pdf"
+    pdf_filename = os.path.basename(st.session_state.pdf_path)
     if os.path.exists(st.session_state.pdf_path):
         with open(st.session_state.pdf_path, "rb") as f:
             pdf_bytes = f.read()
@@ -660,18 +690,21 @@ elif st.session_state.session_finished:
                 status_icon = "✔" if score == max_m else ("⚠" if score > 0 else "✘")
                 
                 st.markdown(f"<div class='{card_class}'>", unsafe_allow_html=True)
-                st.markdown(f"**{status_icon} Part {sub_no}) {sq['text']}**", unsafe_allow_html=True)
+                if sq.get('text_md'):
+                    st.markdown(f"**{status_icon} Part {sub_no})** {sq['text_md']}")
+                else:
+                    st.markdown(f"**{status_icon} Part {sub_no}) {sq['text']}**", unsafe_allow_html=True)
                 
                 # Show answers side-by-side or stacked
                 st.write("**Your Answer:**")
-                st.code(student_ans if student_ans else "(Left blank)", language="R")
+                st.code(student_ans if student_ans else "(Left blank)", language="R", wrap_lines=True)
                 
                 # If wrong or partial, show reference answer
                 if score < max_m:
                     st.write("**Reference Answer:**")
-                    st.code(ref_ans, language="R")
+                    st.code(ref_ans, language="R", wrap_lines=True)
                     
-                st.markdown(f"**Marks:** {score:.1f} / {max_m:.1f} &nbsp;&nbsp;|&nbsp;&nbsp; **Feedback:** *{res['feedback']}*", unsafe_allow_html=True)
+                st.markdown(f"**Marks:** {score:.1f} / {max_m:.1f} &nbsp;&nbsp;|&nbsp;&nbsp; **Feedback:** {res['feedback'].replace('$', chr(92) + '$').replace('*', chr(92) + '*').replace('<', '&lt;')}", unsafe_allow_html=True)
                 st.markdown("</div>", unsafe_allow_html=True)
                 
     st.markdown("---")

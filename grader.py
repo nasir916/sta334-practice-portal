@@ -1,4 +1,5 @@
 import re
+import rule_grader
 
 def normalize_r_code(code):
     """
@@ -41,6 +42,10 @@ def grade_question(set_idx, q_no, sub_no, student_ans):
     Grades a subquestion.
     Returns: (score, max_marks, feedback_str)
     """
+    # Sets 6 onwards are marked with grading_rules.json
+    if rule_grader.handles(set_idx, q_no, sub_no):
+        return rule_grader.grade(set_idx, q_no, sub_no, student_ans)
+
     student_ans = student_ans.strip() if student_ans else ""
     
     if not student_ans:
@@ -372,7 +377,7 @@ def grade_question(set_idx, q_no, sub_no, student_ans):
                 
         elif q_no == 3:
             if sub_no == 'a': # output of mean without na.rm [1 mark]
-                if "na" in student_ans.upper():
+                if re.search(r"\bNA\b", student_ans.upper()):
                     return 1.0, 1, "Correct. Output will be NA because of missing values."
                 return 0.0, 1, "Incorrect. Expected: NA."
                 
