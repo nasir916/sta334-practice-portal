@@ -144,6 +144,16 @@ def inject_custom_css():
         }
         [data-baseweb="input"]:focus-within, [data-baseweb="textarea"]:focus-within,
         [data-baseweb="select"] > div:focus-within { border-color: #b87900 !important; }
+        /* Newer Streamlit versions */
+        [data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"],
+        [data-testid="stSelectbox"] [role="group"] {
+            background: rgba(255,255,255,0.62) !important;
+            border-radius: 16px !important;
+            border-color: rgba(255,255,255,0.95) !important;
+            box-shadow: inset 0 1px 6px rgba(120, 100, 60, 0.16);
+        }
+        [data-testid="stTextInputRootElement"]:focus-within, [data-testid="stTextAreaRootElement"]:focus-within,
+        [data-testid="stSelectbox"] [role="group"]:focus-within { border-color: #b87900 !important; }
         input::placeholder { color: #6b675e !important; opacity: 1; }
         textarea { color: #2b2a27 !important; font-family: 'Fira Code', Consolas, 'Courier New', monospace !important; }
 
